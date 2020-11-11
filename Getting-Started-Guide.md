@@ -189,16 +189,16 @@ int main(int argc, char* argv[], char *envp[])
 }
 ```
 * This next sample, pi.c, calculates the value of pi by generating a variable number of random values, determining whether they exist within a unit circle, and then multiplying the ratio of values inside the unit circle to those outside of it by four to get an approximate value of pi.
-* Like the Hello World Sample, all the OpenSHMEM API calls are made between the calls to shmem_init() and shmem_finalize().
-* The total number of PE’s along with each PE’s unique identifier are also collected in the same manner as the earlier sample—shmem_n_pes() and shmem_my_pe(), respectively.
+* Like the Hello World Sample, all the OpenSHMEM API calls are made between the calls to `shmem_init()` and `shmem_finalize()`.
+* The total number of PE’s along with each PE’s unique identifier are also collected in the same manner as the earlier sample—`shmem_n_pes()` and `shmem_my_pe()`, respectively.
 * The first for loop is used to generate and count the coordinates within the unit circle.
-* Next, shmem_barrier_all() is invoked. This routine will synchronize all of the PEs in the world team by blocking the calling PE until all PEs have called shmem_barrier_all().
-* Then, using shmem_longlong_get(), the PE with id zero will get the values for both “inside” and “total” from the remote memory space of the other PEs and accumulate them all into its own “inside” and “total” variables. These accumulated values are then used as a part of the formula to approximate pi.
+* Next, `shmem_barrier_all()` is invoked. This routine will synchronize all of the PEs in the world team by blocking the calling PE until all PEs have called `shmem_barrier_all()`.
+* Then, using `shmem_longlong_get()`, the PE with id zero will get the values for both `inside` and `total` from the remote memory space of the other PEs and accumulate them all into its own `inside` and `total` variables. These accumulated values are then used as a part of the formula to approximate pi.
 
 ***
 
 ### Pi Reduction Example
-* As an exercise, update the Pi example to replace the second for loop with an OpenSHMEM sum reduction routine (section 9.9.9 in the [OpenSHMEM Specification v1.5](http://openshmem.org/site/sites/default/site_files/OpenSHMEM-1.5.pdf)) to accumulate the “inside” and “total” values.  
+* As an exercise, update the Pi example to replace the second for loop with an OpenSHMEM sum reduction routine (section 9.9.9 in the [OpenSHMEM Specification v1.5](http://openshmem.org/site/sites/default/site_files/OpenSHMEM-1.5.pdf)) to accumulate the `inside` and `total` values.  
 * Note: The solution to this exercise can be found in pi_reduce.c example in the examples directory.
 
 ## Troubleshooting
