@@ -122,7 +122,20 @@ int main(int argc, char* argv[], char *envp[])
   * Note: This is determined by an argument passed to the launcher which dictates how many processes to launch this program with. 
 * `shmem_my_pe()` will return the unique identifier for whichever PE has called the function. 
 * There is no guarantee as to how long each PE will take to execute the program, therefore, each PE may print their messages in any order.
-
+* The result of this example should resemble the following output:
+```
+$ oshrun -n 10 ./hello
+Hello World from 6 of 10
+Hello World from 8 of 10
+Hello World from 9 of 10
+Hello World from 0 of 10
+Hello World from 1 of 10
+Hello World from 2 of 10
+Hello World from 3 of 10
+Hello World from 4 of 10
+Hello World from 5 of 10
+Hello World from 7 of 10
+```
 ***
 
 ### Pi Example
@@ -194,7 +207,11 @@ int main(int argc, char* argv[], char *envp[])
 * The first for loop is used to generate and count the coordinates within the unit circle.
 * Next, `shmem_barrier_all()` is invoked. This routine will synchronize all of the PEs in the world team by blocking the calling PE until all PEs have called `shmem_barrier_all()`.
 * Then, using `shmem_longlong_get()`, the PE with id zero will get the values for both `inside` and `total` from the remote memory space of the other PEs and accumulate them all into its own `inside` and `total` variables. These accumulated values are then used as a part of the formula to approximate pi.
-
+* The result of this example should resemble the following output:
+```
+$ oshrun -n 10 ./pi
+Pi from 100000 points on 10 PEs: 3.147560
+```
 ***
 
 ### Pi Reduction Example
