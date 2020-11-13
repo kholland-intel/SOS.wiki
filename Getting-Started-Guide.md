@@ -3,7 +3,7 @@
 
 * This project utilizes the [GNU Autotools](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html) build system to generate SOS’s Makefiles, and which will determine where the installation files are built.  
   * If you are downloading a [release](https://github.com/kholland-intel/SOS/releases), the configure file which generates the Makefiles will already be available. 
-  * If you’re [cloning SOS](https://github.com/kholland-intel/SOS/wiki/Home/_edit#clone-sandia-openshmem-repository) you’ll need to generate a configure file using Autotools: 
+  * If you’re [cloning SOS](https://github.com/kholland-intel/SOS/wiki/Home/_edit#clone-sandia-openshmem-repository) you’ll need to generate a configure script using Autotools: 
     * The GNU Autotools packages can be installed with the Linux package manager. For example, on Ubuntu this can be done by executing the following 
     command: `$ apt install automake autoconf libtool`
 * To maintain a more organized build area, it may be useful to maintain a separate build and install directory. Here are the steps to do so for each of the three libraries you must build: 
@@ -19,11 +19,11 @@ $ make install
 
 ### Clone Sandia-OpenSHMEM Repository 
 * [https://github.com/Sandia-OpenSHMEM/SOS](https://github.com/Sandia-OpenSHMEM/SOS) 
-* `git clone https://github.com/Sandia-OpenSHMEM/SOS.git`
+* `$ git clone https://github.com/Sandia-OpenSHMEM/SOS.git`
 
 ### Clone and Build OFI Libfabric 
 * [https://github.com/ofiwg/libfabric](https://github.com/ofiwg/libfabric) 
-* 'git clone https://github.com/ofiwg/libfabric.git'
+* `$ git clone https://github.com/ofiwg/libfabric.git`
 * If using Intel® Omni Path, follow the steps in the [Intel Omni Path 100 (PSM2) Build Instructions](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Intel%C2%AE-Omni-Path-100-(PSM2)-Build-Instructions) wiki on building OFI libfabric: 
 * To enable only a specific provider (for example psm2): `--enable-direct=psm2`
 * One can check their providers by running: `$ fi_info` in the terminal once the SOS binaries are in the environment PATH. 
@@ -72,11 +72,11 @@ $ make install
 `oshrun`, requires a minimum of two arguments:
   * `-n` - which tells the script how many threads to launch  
   * `<path-to-the-binary>` - which tells the script the location of the binary it will be executing
-* An example OpenSHMEM program can be launched with following command: 
+* An example OpenSHMEM program can be launched with the following command: 
     * `$ oshrun -n 10 ./hello`
     * where `10` is the number of processes to launch, and
     * `./hello` is the path to the binary which will be executed
-* The `oshrun` binary can be found in the bin directory within the SOS install area. This executable also invokes the hydra process manager whose binaries are in the bin directory within the hydra install area. It is convenient to set the environment `PATH` to this these directories so that these executables can be invoked from anywhere without having to pass the full path. 
+* The `oshrun` binary can be found in the bin directory within the SOS install area. This executable also invokes the hydra process manager whose binaries are in the bin directory within the hydra install area. It is convenient to set the environment `PATH` to these directories so that the executables can be invoked from anywhere without having to pass the full path. 
   * An example of setting the environment `PATH` on bash: 
     * `$ export PATH=<path-to-SOS-install>/bin:<path-to-hydra-install>/bin:$PATH`
 
@@ -112,7 +112,7 @@ int main(int argc, char* argv[], char *envp[])
 }
 ```
 
-* This simple “Hello World” example highlights OpenSHMEM’s Single Program Multiple Data (SPMD) functionality by having each Processing Element (PE) perform the same task while garnering a unique result. Here, each process will display the message “Hello World from” followed by that PE’s unique identifier. 
+* This simple “Hello World” example highlights OpenSHMEM’s Single Program Multiple Data (SPMD) functionalities by having each Processing Element (PE) perform the same task while garnering a unique result. Here, each process will display the message “Hello World from” followed by that PE’s unique identifier. 
 * In order to use OpenSHMEM routines a program must bring in the header file “shmem.h” 
   * `#include <shmem.h>`
 * Every OpenSHMEM API call must happen after the OpenSHMEM runtime is initialized and before it is finalized.  
@@ -219,15 +219,14 @@ Pi from 100000 points on 10 PEs: 3.147560
 * Note: The solution to this exercise can be found in pi_reduce.c example in the examples directory.
 
 ## Troubleshooting
-**The process manager is not finding my binary.**
+**The process manager is not finding my binary**  
 The system’s processes do not assume that the binary is in the current working directory, therefore you must pass the path to the binary (rather than simply the binary’s name) as an argument to oshrun.
 
-**Missing dynamic libraries, such as psm_infinpath**
-You may also want to disable the libtool-wrapper as it may interfere with the path to the some of the dynamic libraries used by Sandia-OpenSHMEM (such as the infinipath library). This can be done by adding the following option to the Sandia-OpenSHMEM configuration:
+**Missing dynamic libraries, such as psm_infinpath**  
+You may also want to disable the libtool-wrapper as it may interfere with the path to some of the dynamic libraries used by Sandia-OpenSHMEM (such as the infinipath library). This can be done by adding the following option to the Sandia-OpenSHMEM configuration:
 `--disable-libtool-wrapper`
 
-**Experiencing issues with socket providers**
-You may check which socket providers are available to you by invoking the “fi_info” tool, provided by the OFI libfabric libraries. You can put this tool in your path by setting the environment PATH to. This tool can be found in the bin directory within the SOS install area. It is convenient to set the environment PATH to the bin directory within the libfabric install area so that this tool can be invoked from anywhere without having to pass the full path: 
-
+**Experiencing issues with socket providers**  
+You may check which socket providers are available to you by invoking the “fi_info” tool, provided by the OFI libfabric libraries. This tool can be found in the bin directory within the SOS install area. It is convenient to set the environment PATH to the bin directory within the libfabric install area so that this tool can be invoked from anywhere without having to pass the full path: 
   * An example of setting the environment PATH on bash: 
   * `$ export PATH=<path-to-libfabric-install>/bin:$PATH`
